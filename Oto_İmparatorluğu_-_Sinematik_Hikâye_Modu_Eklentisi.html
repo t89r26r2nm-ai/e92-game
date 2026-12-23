@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Oto İmparatorluğu: Yeraltı & Galeri</title>
+  <style>
+    :root {
+      --bg: #07080a;
+      --bg-2: #0f1116;
+      --card: #14171f;
+      --card-hover: #1a1e28;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* TOP HUD */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 8, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hud-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-light), #9b7a16);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: #fff;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 5px 11px;
+      display: flex;
+      flex-direction: column;
+      min-width: 84px;
+    }
+
+    .stat-pill .label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-pill .value {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    .stat-pill.cash .value {
+      color: var(--emerald);
+    }
+
+    .stat-pill.trend {
+      border-color: var(--border);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .stat-pill.trend .value {
+      color: var(--gold-light);
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: 1px solid var(--border-soft);
+      background: #1f2430;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #282f3f;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), #b58f20);
+      color: #09090b;
+      border-color: transparent;
+      font-weight: 900;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ffe68f, var(--gold));
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #04130d;
+      border-color: transparent;
+      font-weight: 900;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #6ee7b7, #10b981);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.28);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    /* NAV TABS */
+    .tabs {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 14px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: #12151c;
+      border: 1px solid var(--border-soft);
+      color: #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #1c212c;
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      border-color: transparent;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+    }
+
+    /* SECTIONS & GRIDS */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .section-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    /* CARD */
+    .card {
+      background: linear-gradient(160deg, #161a23 0%, #0e1016 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .car-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .car-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .badge-standart { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+    .badge-ozel { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1); }
+    .badge-nadir { color: #d8b4fe; border-color: rgba(192, 132, 252, 0.45); background: rgba(192, 132, 252, 0.1); }
+    .badge-efsanevi { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.55); background: rgba(212, 175, 55, 0.14); }
+    .badge-owned { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); background: var(--emerald-soft); }
+
+    .svg-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.35));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 6px;
+      font-size: 11px;
+    }
+
+    .spec-row span {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .spec-row strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    /* CONDITION BARS */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cond-item {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 10px;
+    }
+
+    .cond-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #232834;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 8px;
+      font-size: 12px;
+    }
+
+    .price-big {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 auto;
+    }
+
+    .info-box {
+      font-size: 11px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: #d1d5db;
+    }
+
+    .info-box.warn {
+      background: rgba(244, 63, 94, 0.11);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+    }
+
+    .info-box.good {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    /* INPUTS & FILTERS */
+    .input, .select {
+      width: 100%;
+      background: #0c0e13;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .filters-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* AUCTION HALL */
+    .auction-box {
+      background: linear-gradient(155deg, #1b1710 0%, #0d0f15 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .auction-timer {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 12px;
+    }
+
+    .auction-log {
+      max-height: 170px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* DRAG RACE */
+    .drag-track {
+      background: #0a0c10;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lane {
+      position: relative;
+      height: 30px;
+      background: #171b24;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lane-fill {
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #09090b;
+      transition: width 0.08s linear;
+    }
+
+    .lane-fill.player {
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+
+    .lane-fill.npc {
+      background: linear-gradient(90deg, #be123c, #fb7185);
+      color: #fff;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #13161f;
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    /* TOAST */
+    .toast-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #181c26;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      pointer-events: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.success { border-color: var(--emerald); color: #a7f3d0; }
+    .toast.error { border-color: var(--danger); color: #fecdd3; }
+    .toast.warn { border-color: var(--warning); color: #fde68a; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* STORY MODE INTRO CUTSCENE */
+    .story-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #040508;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .story-overlay.active {
+      display: flex;
+    }
+
+    .story-garage-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #090b10 0%, #050608 75%, #020304 100%);
+      z-index: 0;
+    }
+
+    .story-lamp-wrap {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform-origin: top center;
+      animation: lampSway 5.6s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes lampSway {
+      0%, 100% { transform: translateX(-50%) rotate(-3.5deg); }
+      50% { transform: translateX(-50%) rotate(3.5deg); }
+    }
+
+    .story-lamp-cone {
+      width: 520px;
+      max-width: 95vw;
+      height: 75vh;
+      margin: -4px auto 0;
+      background: linear-gradient(180deg, rgba(243, 215, 120, 0.22) 0%, rgba(212, 175, 55, 0.07) 42%, transparent 92%);
+      clip-path: polygon(46% 0%, 54% 0%, 96% 100%, 4% 100%);
+      filter: blur(2px);
+    }
+
+    .story-mist {
+      position: absolute;
+      bottom: 0;
+      left: -20%;
+      width: 140%;
+      height: 36%;
+      background: radial-gradient(ellipse at 50% 100%, rgba(148, 163, 184, 0.11), transparent 70%);
+      animation: mistDrift 10s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes mistDrift {
+      from { transform: translateX(-3%); }
+      to { transform: translateX(3%); }
+    }
+
+    .story-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .story-dust i {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(243, 215, 120, 0.55);
+      box-shadow: 0 0 6px rgba(243, 215, 120, 0.7);
+      animation: dustFloat linear infinite;
+    }
+
+    @keyframes dustFloat {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
+    }
+
+    /* Garaj Kepenk / Kapı Açılma Geçişi */
+    .story-shutter {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          #141820 0px,
+          #141820 26px,
+          #0c0f14 26px,
+          #0c0f14 30px
+        );
+      border-bottom: 4px solid var(--gold);
+      transform: translateY(-102%);
+      transition: transform 0.85s cubic-bezier(0.7, 0, 0.25, 1);
+    }
+
+    .story-shutter.closing {
+      transform: translateY(0%);
+    }
+
+    .story-top {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .story-chapter {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .story-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .father-portrait-wrap {
+      width: 240px;
+      max-width: 64vw;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
+      animation: fatherBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes fatherBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .story-gift-card {
+      width: 340px;
+      max-width: 92vw;
+      background: linear-gradient(155deg, rgba(24, 28, 38, 0.96), rgba(10, 12, 17, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8), 0 0 32px rgba(212, 175, 55, 0.22);
+      opacity: 0;
+      transform: translateY(24px) scale(0.92);
+      pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.22, 1.35, 0.36, 1);
+      margin-bottom: 12px;
+    }
+
+    .story-gift-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .story-dialog-wrap {
+      position: relative;
+      z-index: 6;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto 22px;
+      padding: 0 16px;
+    }
+
+    .story-dialog-box {
+      background: rgba(11, 13, 19, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85);
+    }
+
+    .story-speaker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #09090b;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .story-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #f8fafc;
+      min-height: 52px;
+      margin: 0 0 14px;
+    }
+
+    .story-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .story-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .story-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .story-dots span.active {
+      width: 24px;
+      background: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 0. SİNEMATİK HİKÂYE MODU / GİRİŞ SAHNESİ -->
+  <div id="story-overlay" class="story-overlay" aria-modal="true" role="dialog">
+    <div class="story-garage-bg"></div>
+    <div class="story-lamp-wrap">
+      <svg viewBox="0 0 80 68" width="76" height="64" style="display:block; margin:0 auto;">
+        <line x1="40" y1="0" x2="40" y2="34" stroke="#64748b" stroke-width="3"/>
+        <path d="M16 50 L28 34 L52 34 L64 50 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2"/>
+        <ellipse cx="40" cy="51" rx="14" ry="5" fill="#fef08a"/>
+      </svg>
+      <div class="story-lamp-cone"></div>
+    </div>
+    <div class="story-mist"></div>
+    <div class="story-dust" id="story-dust"></div>
+    <div class="story-shutter" id="story-shutter"></div>
+
+    <div class="story-top">
+      <span class="story-chapter">Bölüm 1 • Baba Yadigârı</span>
+      <button id="btn-story-skip" type="button" class="btn btn-sm">Sahneyi Geç →</button>
+    </div>
+
+    <div class="story-stage">
+      <!-- Özgün Çizimli SVG Baba Portresi -->
+      <div class="father-portrait-wrap">
+        <svg viewBox="0 0 260 310" width="100%" height="auto">
+          <defs>
+            <linearGradient id="fJacket" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#272c36"/>
+              <stop offset="100%" stop-color="#0f1218"/>
+            </linearGradient>
+            <linearGradient id="fSkin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#eab892"/>
+              <stop offset="100%" stop-color="#c68e66"/>
+            </linearGradient>
+          </defs>
+          <!-- Gövde / Usta Montu -->
+          <path d="M22 308 L44 198 Q130 176 216 198 L238 308 Z" fill="url(#fJacket)" stroke="#d4af37" stroke-width="2" stroke-opacity="0.55"/>
+          <path d="M98 192 L130 232 L162 192 L148 184 L130 202 L112 184 Z" fill="#111827"/>
+          <rect x="86" y="232" width="18" height="22" rx="3" fill="#1f2937" stroke="#64748b" stroke-width="1"/>
+          <text x="166" y="246" fill="#d4af37" font-size="9" font-weight="800" font-family="sans-serif">USTA</text>
+          <!-- Boyun -->
+          <rect x="108" y="156" width="44" height="36" rx="12" fill="url(#fSkin)"/>
+          <!-- Yüz -->
+          <ellipse cx="130" cy="116" rx="46" ry="54" fill="url(#fSkin)" stroke="#9a6846" stroke-width="1.5"/>
+          <!-- Kulaklar -->
+          <ellipse cx="82" cy="118" rx="9" ry="14" fill="#d49b72"/>
+          <ellipse cx="178" cy="118" rx="9" ry="14" fill="#d49b72"/>
+          <!-- Kır Saçlar -->
+          <path d="M84 106 Q86 58 130 58 Q174 58 176 106 Q164 82 130 82 Q96 82 84 106 Z" fill="#cbd5e1"/>
+          <path d="M86 102 Q100 68 130 68 Q160 68 174 102" fill="none" stroke="#64748b" stroke-width="3"/>
+          <!-- Kaşlar -->
+          <path d="M98 102 Q110 96 121 101" stroke="#475569" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M139 101 Q150 96 162 102" stroke="#475569" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <!-- Gözler -->
+          <circle cx="110" cy="114" r="4.5" fill="#0f172a"/>
+          <circle cx="150" cy="114" r="4.5" fill="#0f172a"/>
+          <circle cx="111.5" cy="112.5" r="1.4" fill="#fff"/>
+          <circle cx="151.5" cy="112.5" r="1.4" fill="#fff"/>
+          <!-- Burun -->
+          <path d="M130 112 L126 130 Q130 134 134 130" stroke="#9a6846" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Bıyık & Kır Sakal -->
+          <path d="M94 138 Q130 132 166 138 Q164 166 130 172 Q96 166 94 138 Z" fill="#94a3b8" opacity="0.88"/>
+          <path d="M106 141 Q130 132 154 141 Q146 149 130 146 Q114 149 106 141 Z" fill="#e2e8f0"/>
+          <!-- Hafif Tebessüm -->
+          <path d="M116 150 Q130 158 144 150" stroke="#475569" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 3. Adımda Açılan Emanet Kartı -->
+      <div id="story-gift-card" class="story-gift-card">
+        <div class="card-top" style="margin-bottom:8px;">
+          <span class="badge badge-efsanevi">BABA YADİGÂRI</span>
+          <span class="badge badge-owned">+₺150.000 SERMAYE</span>
+        </div>
+        <h3 style="margin:0 0 2px; font-size:17px; color:#fff;">BMW 3 Serisi (E92) 320d Coupe</h3>
+        <p style="margin:0 0 10px; font-size:11px; color:var(--muted);">2011 • 184 HP • Efsane Almanlar</p>
+        <div class="svg-wrap" id="story-gift-svg" style="margin-bottom:10px;"></div>
+        <div class="spec-row">
+          <div><span>Başlangıç Nakit</span><strong style="color:var(--emerald);">₺150.000</strong></div>
+          <div><span>Motor</span><strong>82%</strong></div>
+          <div><span>Kondisyon</span><strong>Temiz</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-dialog-wrap">
+      <div class="story-dialog-box">
+        <span class="story-speaker">BABA — Eski Usta</span>
+        <p id="story-text" class="story-text"></p>
+        <div class="story-actions">
+          <div class="story-dots" id="story-dots">
+            <span class="active"></span><span></span><span></span><span></span>
+          </div>
+          <button id="btn-story-next" type="button" class="btn btn-gold">Devam Et →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TOP HUD BAR -->
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="brand-box">
+        <div class="brand-logo">Oİ</div>
+        <div>
+          <h1 class="brand-title">Oto İmparatorluğu: <span>Yeraltı &amp; Galeri</span></h1>
+          <p class="brand-sub" id="hud-catalog-summary">520+ Model • Canlı Piyasa &amp; Müzayede</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill cash">
+          <span class="label">Nakit</span>
+          <span class="value" id="hud-cash">₺650.000</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">Gün</span>
+          <span class="value" id="hud-day">1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">Seviye / XP</span>
+          <span class="value" id="hud-level">Sv.1 (0/100)</span>
+        </div>
+        <div class="stat-pill trend">
+          <span class="label">Piyasa Trendi</span>
+          <span class="value" id="hud-trend">Alman Rallisi +15%</span>
+        </div>
+        <button id="btn-replay-story" type="button" class="btn btn-sm">Hikâye</button>
+        <button id="btn-next-day" type="button" class="btn btn-gold">Gün Atla (Yeni Gün)</button>
+      </div>
+    </div>
+
+    <!-- 2. NAVIGATION TABS -->
+    <nav class="tabs" id="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="pazar">Pazar (Alım)</button>
+      <button type="button" class="tab-btn" data-tab="muzayede">Müzayede (Canlı)</button>
+      <button type="button" class="tab-btn" data-tab="garaj">Garaj &amp; Modifiye</button>
+      <button type="button" class="tab-btn" data-tab="showroom">Showroom &amp; Drag</button>
+      <button type="button" class="tab-btn" data-tab="katalog">Katalog (520+)</button>
+      <button type="button" class="tab-btn" data-tab="sube">Şube &amp; Banka</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 4. PAZAR (ALIM) -->
+    <section id="tab-pazar" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Günlük Araç Pazarı</h2>
+          <p>Ekspertiz yaptırarak gizli kusurları öğren, satıcıyla pazarlık yap veya hemen al.</p>
+        </div>
+        <button id="btn-refresh-market" type="button" class="btn">İlanları Yenile (₺5.000)</button>
+      </div>
+      <div id="market-grid" class="grid-cards"></div>
+    </section>
+
+    <!-- 5. MÜZAYEDE (CANLI) -->
+    <section id="tab-muzayede" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Canlı Müzayede Salonu</h2>
+          <p>Nadir ve koleksiyonluk araçlar için rakip NPC galerilerle yarış.</p>
+        </div>
+        <button id="btn-new-auction" type="button" class="btn btn-gold">Yeni Müzayede Başlat</button>
+      </div>
+      <div id="auction-container"></div>
+    </section>
+
+    <!-- 6. GARAJ & MODİFİYE -->
+    <section id="tab-garaj" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Garaj &amp; Modifiye Atölyesi</h2>
+          <p id="garage-cap-text">Kapasite: 0 / 4 araç • Onar, güçlendir, VIP Koleksiyona ayır veya satışa çıkar.</p>
+        </div>
+      </div>
+      <div id="garage-grid" class="grid-cards"></div>
+    </section>
+
+    <!-- 7. SHOWROOM & DRAG -->
+    <section id="tab-showroom" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Showroom &amp; Yeraltı Drag Yarışı</h2>
+          <p>İlândaki araçların için gelen alıcı tekliflerini yönet veya aracınla drag yarışına çık.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="car-name">Yeraltı Drag Yarışı (400m)</h3>
+              <p class="car-meta">Güç (HP) ve motor kondisyonu galibiyeti belirler. Ödül: Nakit + XP!</p>
+            </div>
+            <span class="badge badge-efsanevi">Canlı Mini-Oyun</span>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="drag-car-select" class="select" style="flex:1; min-width:180px;"></select>
+            <button id="btn-start-drag" type="button" class="btn btn-emerald">Yarışı Başlat</button>
+          </div>
+
+          <div class="drag-track">
+            <div>
+              <div class="cond-head"><span>Senin Aracın</span><span id="drag-player-label">—</span></div>
+              <div class="lane"><div class="lane-fill player" id="drag-player-bar" style="width:0%">0%</div></div>
+            </div>
+            <div>
+              <div class="cond-head"><span>Rakip</span><span id="drag-npc-label">—</span></div>
+              <div class="lane"><div class="lane-fill npc" id="drag-npc-bar" style="width:0%">0%</div></div>
+            </div>
+            <div id="drag-result" class="info-box">Bir araç seçip yarışı başlat!</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="car-name">VIP Koleksiyon Özeti</h3>
+          <p class="car-meta">Garajdan VIP'e ayırdığın araçlar her gün pasif gelir ve itibar kazandırır.</p>
+          <div id="vip-summary-box" class="info-box good">Henüz VIP Koleksiyonunda araç yok.</div>
+          <div id="vip-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:15px;">İlândaki Araçlar &amp; Alıcı Teklifleri</h3>
+      <div id="showroom-grid" class="grid-cards"></div>
+    </section>
+
+    <!-- 8. KATALOG (520+) -->
+    <section id="tab-katalog" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Araç Kataloğu (Car-dex)</h2>
+          <p id="catalog-progress-text">0 / 0 Model Sahip Olundu</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input id="cat-search" type="text" class="input" placeholder="Marka, model veya kasa ara (örn: E92, Supra, A4)..." />
+        <select id="cat-brand" class="select"><option value="ALL">Tüm Markalar</option></select>
+        <select id="cat-class" class="select">
+          <option value="ALL">Tüm Sınıflar</option>
+          <option value="Kompakt">Kompakt</option>
+          <option value="Efsane Almanlar">Efsane Almanlar</option>
+          <option value="JDM/Drift">JDM/Drift</option>
+          <option value="SUV/Lüks">SUV/Lüks</option>
+          <option value="Hiper/Koleksiyon">Hiper/Koleksiyon</option>
+        </select>
+        <select id="cat-owned" class="select">
+          <option value="ALL">Tümü</option>
+          <option value="OWNED">Sadece Sahiplenilen</option>
+        </select>
+      </div>
+
+      <div id="catalog-grid" class="grid-cards"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:8px;">
+        <span id="cat-page-info" style="font-size:12px; color:var(--muted);">Sayfa 1 / 1</span>
+        <div style="display:flex; gap:8px;">
+          <button id="cat-prev" type="button" class="btn">← Önceki</button>
+          <button id="cat-next" type="button" class="btn">Sonraki →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ŞUBE & BANKA -->
+    <section id="tab-sube" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Şube Yükseltmeleri &amp; Banka</h2>
+          <p>İmparatorluğunu büyüt, kredi kullan veya yeni bir kariyer başlat.</p>
+        </div>
+        <button id="btn-reset-game" type="button" class="btn btn-danger">Yeni Oyun / Sıfırla</button>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px;" id="finance-stats"></div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:0 0 10px; font-size:15px;">Şube &amp; Personel Yükseltmeleri</h3>
+          <div id="upgrades-grid" class="grid-cards"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:15px;">Banka Kredisi (%3 Günlük Faiz)</h3>
+          <div class="card">
+            <div class="spec-row">
+              <div><span>Aktif Borç</span><strong id="bank-debt">₺0</strong></div>
+              <div><span>Günlük Faiz</span><strong id="bank-interest">₺0</strong></div>
+              <div><span>Limit</span><strong>₺2.000.000</strong></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-emerald" data-loan="100000">+₺100.000</button>
+              <button type="button" class="btn btn-emerald" data-loan="250000">+₺250.000</button>
+              <button type="button" class="btn btn-emerald" data-loan="500000">+₺500.000</button>
+            </div>
+            <button id="btn-repay-loan" type="button" class="btn btn-gold">Tüm Borcu Kapat</button>
+            <div class="info-box">Kredi borcu günlük %3 faiz üretir ve "Gün Atla" dediğinde otomatik olarak nakitten kesilir.</div>
+          </div>
+
+          <h3 style="margin:14px 0 10px; font-size:15px;">Son İşlemler</h3>
+          <div id="history-box" class="card" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAZARLIK MODALI -->
+  <div id="neg-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-top">
+        <h3 id="neg-title">Satıcı ile Pazarlık</h3>
+        <button id="neg-close" type="button" class="btn btn-sm">Kapat</button>
+      </div>
+      <div class="spec-row">
+        <div><span>İstenen Fiyat</span><strong id="neg-ask">₺0</strong></div>
+        <div><span>Tahmini Değer</span><strong id="neg-est">₺0</strong></div>
+        <div><span>Sabır</span><strong id="neg-patience">100%</strong></div>
+      </div>
+      <div class="bar-bg"><div id="neg-bar" class="bar-fill" style="width:100%; background:var(--emerald);"></div></div>
+      <div id="neg-msg" class="info-box">Satıcı teklifini bekliyor...</div>
+      <input id="neg-input" type="number" class="input" step="5000" placeholder="Teklifin (₺)" />
+      <div class="btn-row">
+        <button id="neg-send" type="button" class="btn btn-gold">Teklif Ver</button>
+        <button id="neg-buy-now" type="button" class="btn btn-emerald">Hemen Kabul Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      // =====================================================
+      // 1. VERİ TABANI: 520+ BENZERSİZ ARAÇ (28 MARKA)
+      // =====================================================
+      const STORAGE_KEY = "oto_imparatorlugu_save_v2";
+
+      const BRAND_DATA = [
+        { brand: "BMW", seg: "alman", body: "sedan", families: [
+          ["116i (E87/F20)", 2008, 2018, [["1.6", 136, 480000, "Kompakt"], ["Sport Line", 136, 560000, "Kompakt"]]],
+          ["3 Serisi (E92)", 2007, 2013, [["320d Coupe", 184, 680000, "Efsane Almanlar"], ["335i TwinTurbo", 306, 1180000, "Efsane Almanlar"], ["M3 V8", 420, 2450000, "Hiper/Koleksiyon"]]],
+          ["3 Serisi (F30/G20)", 2013, 2024, [["320i ED", 170, 890000, "Efsane Almanlar"], ["330i M Sport", 258, 1480000, "Efsane Almanlar"], ["M3 Competition", 510, 4650000, "Hiper/Koleksiyon"]]],
+          ["5 Serisi (F10/G30)", 2011, 2023, [["520i", 170, 960000, "SUV/Lüks"], ["520d", 190, 1180000, "SUV/Lüks"], ["M5 Competition", 625, 5800000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Mercedes-Benz", seg: "alman", body: "sedan", families: [
+          ["A-Serisi", 2013, 2024, [["A180d AMG", 116, 780000, "Kompakt"], ["A200", 163, 920000, "Kompakt"], ["A45 S AMG", 421, 2950000, "Hiper/Koleksiyon"]]],
+          ["C-Serisi (W205)", 2015, 2022, [["C200d AMG", 136, 1090000, "Efsane Almanlar"], ["C200 Cabrio", 184, 1520000, "Efsane Almanlar"], ["C63 AMG", 476, 3650000, "Hiper/Koleksiyon"]]],
+          ["G-Serisi (W463)", 2015, 2024, [["G350d", 286, 4800000, "SUV/Lüks"], ["G63 AMG", 585, 9500000, "Hiper/Koleksiyon"]]],
+          ["AMG GT", 2016, 2023, [["GT S", 522, 5900000, "Hiper/Koleksiyon"], ["GT R", 585, 7600000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Audi", seg: "alman", body: "sedan", families: [
+          ["A3", 2010, 2024, [["1.6 TDI", 116, 540000, "Kompakt"], ["S3 Quattro", 310, 1950000, "Efsane Almanlar"], ["RS3", 400, 3250000, "Hiper/Koleksiyon"]]],
+          ["A4 (B8/B9)", 2010, 2024, [["2.0T Quattro", 252, 1180000, "Efsane Almanlar"], ["2.0 TDI", 150, 790000, "Efsane Almanlar"], ["RS4 Avant", 450, 3950000, "Hiper/Koleksiyon"]]],
+          ["A6 / R8", 2012, 2024, [["A6 2.0 TDI", 204, 1520000, "SUV/Lüks"], ["RS6 Avant", 600, 6400000, "Hiper/Koleksiyon"], ["R8 V10", 620, 8900000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Porsche", seg: "spor", body: "coupe", families: [
+          ["911 (991/992)", 2012, 2024, [["Carrera", 385, 4800000, "Hiper/Koleksiyon"], ["Turbo S", 650, 9800000, "Hiper/Koleksiyon"], ["GT3 RS", 525, 11900000, "Hiper/Koleksiyon"]]],
+          ["718 Cayman", 2016, 2024, [["2.0 Turbo", 300, 2950000, "Hiper/Koleksiyon"], ["GT4", 420, 5100000, "Hiper/Koleksiyon"]]],
+          ["Cayenne / Macan", 2015, 2024, [["Macan S", 354, 2850000, "SUV/Lüks"], ["Cayenne Turbo", 550, 4950000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Volkswagen", seg: "alman", body: "hatch", families: [
+          ["Polo", 2010, 2024, [["1.2 TDI", 75, 340000, "Kompakt"], ["GTI", 200, 920000, "Efsane Almanlar"]]],
+          ["Golf", 2010, 2024, [["1.4 TSI", 150, 620000, "Kompakt"], ["2.0 GTI", 245, 1180000, "Efsane Almanlar"], ["2.0 R", 320, 1950000, "Efsane Almanlar"]]],
+          ["Passat / Scirocco", 2010, 2023, [["Passat 1.6 TDI", 120, 680000, "Efsane Almanlar"], ["Scirocco R", 280, 1080000, "Efsane Almanlar"]]]
+        ]},
+        { brand: "Opel", seg: "ekonomi", body: "hatch", families: [
+          ["Corsa", 2009, 2024, [["1.3 CDTI", 95, 290000, "Kompakt"], ["OPC", 207, 680000, "Efsane Almanlar"]]],
+          ["Astra / Insignia", 2010, 2023, [["Astra 1.6 CDTI", 136, 460000, "Kompakt"], ["Insignia OPC", 325, 1180000, "Efsane Almanlar"]]]
+        ]},
+        { brand: "Ford", seg: "ekonomi", body: "sedan", families: [
+          ["Focus / Fiesta", 2010, 2023, [["Fiesta ST", 200, 740000, "Kompakt"], ["Focus 1.5 TDCi", 120, 480000, "Kompakt"], ["Focus RS", 350, 1680000, "Hiper/Koleksiyon"]]],
+          ["Mustang", 2015, 2024, [["2.3 EcoBoost", 317, 1780000, "Hiper/Koleksiyon"], ["5.0 GT V8", 450, 2650000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Renault", seg: "ekonomi", body: "hatch", families: [
+          ["Clio / Megane", 2012, 2024, [["Clio 1.5 dCi", 90, 360000, "Kompakt"], ["Megane 1.5 dCi", 115, 490000, "Kompakt"], ["Megane RS", 280, 1520000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Fiat", seg: "ekonomi", body: "sedan", families: [
+          ["Egea / 500", 2015, 2024, [["Egea 1.3 MultiJet", 95, 420000, "Kompakt"], ["Egea 1.6 MultiJet", 130, 520000, "Kompakt"], ["Abarth 595", 165, 760000, "Kompakt"]]]
+        ]},
+        { brand: "Peugeot", seg: "ekonomi", body: "hatch", families: [
+          ["208 / 308 / 508", 2013, 2024, [["208 GTI", 208, 720000, "Kompakt"], ["308 GTI", 270, 1140000, "Kompakt"], ["508 GT", 225, 1190000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Honda", seg: "japon", body: "sedan", families: [
+          ["Civic", 2008, 2024, [["1.6 i-VTEC", 125, 520000, "JDM/Drift"], ["Type R FK8", 320, 2450000, "JDM/Drift"], ["Type R FL5", 329, 3250000, "Hiper/Koleksiyon"]]],
+          ["S2000 / NSX", 2002, 2020, [["S2000 AP2", 240, 1950000, "JDM/Drift"], ["NSX Hybrid", 573, 7400000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Toyota", seg: "japon", body: "coupe", families: [
+          ["Supra", 1994, 2024, [["MK4 2JZ-GTE", 320, 4200000, "JDM/Drift"], ["MK5 3.0 GR", 340, 3950000, "Hiper/Koleksiyon"]]],
+          ["Corolla / GR Yaris", 2014, 2024, [["Corolla 1.6", 132, 520000, "Kompakt"], ["GR Yaris", 261, 1950000, "JDM/Drift"]]]
+        ]},
+        { brand: "Nissan", seg: "japon", body: "coupe", families: [
+          ["Skyline GT-R", 1992, 2002, [["R32 GT-R", 280, 3400000, "JDM/Drift"], ["R34 GT-R V-Spec", 330, 6800000, "Hiper/Koleksiyon"]]],
+          ["GT-R / 350Z / Qashqai", 2005, 2024, [["350Z", 301, 1480000, "JDM/Drift"], ["GT-R R35 Nismo", 600, 8900000, "Hiper/Koleksiyon"], ["Qashqai 1.3T", 158, 920000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Mazda", seg: "japon", body: "coupe", families: [
+          ["RX-7 / MX-5", 1995, 2024, [["RX-7 FD3S", 280, 3150000, "JDM/Drift"], ["RX-8", 231, 790000, "JDM/Drift"], ["MX-5 RF", 184, 1280000, "JDM/Drift"]]]
+        ]},
+        { brand: "Subaru", seg: "japon", body: "sedan", families: [
+          ["Impreza / BRZ", 2004, 2024, [["WRX STI", 305, 1980000, "JDM/Drift"], ["BRZ 2.4", 231, 1650000, "JDM/Drift"]]]
+        ]},
+        { brand: "Mitsubishi", seg: "japon", body: "sedan", families: [
+          ["Lancer Evolution", 2003, 2015, [["Evo VIII", 280, 1950000, "JDM/Drift"], ["Evo IX MR", 290, 2450000, "JDM/Drift"], ["Evo X Final", 303, 2650000, "JDM/Drift"]]]
+        ]},
+        { brand: "Hyundai", seg: "ekonomi", body: "hatch", families: [
+          ["i20 / i30 / Tucson", 2014, 2024, [["i20 N", 204, 1080000, "Kompakt"], ["i30 N", 280, 1780000, "JDM/Drift"], ["Tucson 1.6T", 180, 1080000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Kia", seg: "ekonomi", body: "suv", families: [
+          ["Sportage / Stinger / EV6", 2016, 2024, [["Sportage 1.6T", 150, 980000, "SUV/Lüks"], ["Stinger GT", 370, 2150000, "Hiper/Koleksiyon"], ["EV6 GT", 585, 2550000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Volvo", seg: "alman", body: "suv", families: [
+          ["S60 / S90 / XC90", 2014, 2024, [["S60 D3", 150, 820000, "SUV/Lüks"], ["S90 B5", 250, 1890000, "SUV/Lüks"], ["XC90 T8", 455, 2950000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Alfa Romeo", seg: "spor", body: "sedan", families: [
+          ["Giulietta / Giulia", 2012, 2024, [["Giulietta 1.4 TB", 170, 560000, "Kompakt"], ["Giulia Veloce", 280, 1890000, "Efsane Almanlar"], ["Giulia QV", 510, 4100000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Ferrari", seg: "spor", body: "coupe", families: [
+          ["458 / 488 / F8 / SF90", 2011, 2024, [["458 Italia", 570, 9800000, "Hiper/Koleksiyon"], ["488 GTB", 670, 12800000, "Hiper/Koleksiyon"], ["SF90 Stradale", 1000, 24500000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Lamborghini", seg: "spor", body: "coupe", families: [
+          ["Huracan / Aventador / Urus", 2013, 2024, [["Huracan EVO", 640, 13200000, "Hiper/Koleksiyon"], ["Aventador SVJ", 770, 26500000, "Hiper/Koleksiyon"], ["Urus Performante", 666, 13800000, "SUV/Lüks"]]]
+        ]},
+        { brand: "McLaren", seg: "spor", body: "coupe", families: [
+          ["570S / 720S / 765LT", 2015, 2024, [["570S", 570, 8900000, "Hiper/Koleksiyon"], ["720S", 720, 13900000, "Hiper/Koleksiyon"], ["765LT", 765, 18800000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Aston Martin", seg: "spor", body: "coupe", families: [
+          ["Vantage / DB11 / DBX", 2016, 2024, [["Vantage V8", 510, 6800000, "Hiper/Koleksiyon"], ["DB11 V12", 639, 9200000, "Hiper/Koleksiyon"], ["DBX 707", 707, 10200000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Chevrolet", seg: "spor", body: "coupe", families: [
+          ["Camaro / Corvette", 2014, 2024, [["Camaro SS V8", 455, 2350000, "Hiper/Koleksiyon"], ["Corvette C8", 495, 4950000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Dodge", seg: "spor", body: "coupe", families: [
+          ["Challenger / Charger", 2015, 2023, [["Challenger R/T", 375, 2150000, "Efsane Almanlar"], ["Challenger Hellcat", 717, 4650000, "Hiper/Koleksiyon"], ["Demon 170", 1025, 8900000, "Hiper/Koleksiyon"]]]
+        ]},
+        { brand: "Land Rover", seg: "suv", body: "suv", families: [
+          ["Range Rover / Defender", 2015, 2024, [["Evoque 2.0D", 180, 1520000, "SUV/Lüks"], ["Defender 110", 300, 3450000, "SUV/Lüks"], ["Range Rover SV", 615, 7950000, "SUV/Lüks"]]]
+        ]},
+        { brand: "Tesla", seg: "ekonomi", body: "sedan", families: [
+          ["Model 3 / Y / S", 2019, 2024, [["Model 3 SR", 283, 1380000, "Kompakt"], ["Model Y LR", 514, 1780000, "SUV/Lüks"], ["Model S Plaid", 1020, 4450000, "Hiper/Koleksiyon"]]]
+        ]}
+      ];
+
+      const EDITIONS = [
+        { suffix: "", hpAdd: 0, mult: 1.0, rarity: "Standart" },
+        { suffix: "Sport", hpAdd: 14, mult: 1.07, rarity: "Özel" },
+        { suffix: "Carbon", hpAdd: 28, mult: 1.16, rarity: "Nadir" },
+        { suffix: "Launch Edition", hpAdd: 45, mult: 1.26, rarity: "Efsanevi" }
+      ];
+
+      function buildDatabase() {
+        const list = [];
+        let num = 1;
+        BRAND_DATA.forEach((b) => {
+          b.families.forEach(([fam, y1, y2, trims]) => {
+            trims.forEach(([trim, hp, price, cls]) => {
+              const years = [y1, Math.round((y1 + y2) / 2), y2];
+              years.forEach((yr, yi) => {
+                EDITIONS.forEach((ed, ei) => {
+                  const fullName = `${fam} ${trim}${ed.suffix ? " " + ed.suffix : ""}`;
+                  const modelKey = `${b.brand}_${fullName}_${yr}`;
+                  list.push({
+                    num: num++,
+                    modelKey,
+                    brand: b.brand,
+                    model: fullName,
+                    year: yr,
+                    hp: hp + ed.hpAdd,
+                    basePrice: Math.round((price * ed.mult * (0.92 + yi * 0.06)) / 5000) * 5000,
+                    className: cls,
+                    segment: b.seg,
+                    body: b.body,
+                    rarity: ed.rarity
+                  });
+                });
+              });
+            });
+          });
+        });
+        return list;
+      }
+
+      const CAR_DATABASE = buildDatabase();
+      const ALL_BRANDS = Array.from(new Set(CAR_DATABASE.map((c) => c.brand))).sort();
+
+      const TRENDS = [
+        { id: "alman", name: "Alman Rallisi +15%", mult: { alman: 1.15, japon: 1, suv: 1, spor: 1.05, ekonomi: 0.98 } },
+        { id: "jdm", name: "JDM Talebi +20%", mult: { alman: 0.98, japon: 1.2, suv: 1, spor: 1.06, ekonomi: 1 } },
+        { id: "suv", name: "SUV Patlaması +12%", mult: { alman: 1.02, japon: 1, suv: 1.12, spor: 0.96, ekonomi: 1.02 } },
+        { id: "spor", name: "Spor Patlaması +18%", mult: { alman: 1.04, japon: 1.05, suv: 0.95, spor: 1.18, ekonomi: 0.95 } },
+        { id: "slow", name: "Durgun Piyasa -10%", mult: { alman: 0.9, japon: 0.92, suv: 0.9, spor: 0.88, ekonomi: 0.94 } }
+      ];
+
+      const TUNING_PARTS = [
+        { id: "stage1", name: "Stage 1 Yazılım", hp: 35, cost: 18000, bonusPct: 0.07 },
+        { id: "stage2", name: "Stage 2 Yazılım", hp: 70, cost: 36000, bonusPct: 0.13 },
+        { id: "stage3", name: "Stage 3 Yazılım", hp: 120, cost: 72000, bonusPct: 0.22 },
+        { id: "rims", name: "Jant Seti", hp: 0, cost: 24000, bonusPct: 0.06 },
+        { id: "coilover", name: "Coilover", hp: 0, cost: 26000, bonusPct: 0.07 },
+        { id: "exhaust", name: "Spor Egzoz", hp: 18, cost: 22000, bonusPct: 0.06 },
+        { id: "turbo", name: "Turbo Kit", hp: 95, cost: 65000, bonusPct: 0.19 }
+      ];
+
+      const UPGRADES = [
+        { id: "cap", name: "Garaj Kapasitesi (+2 Slot)", desc: "Her seviye +2 araç slotu ekler.", base: 110000, mult: 1.7, max: 5 },
+        { id: "expert", name: "Baş Eksper", desc: "Ekspertiz ücretini %25 düşürür (Sv.4 ücretsiz!).", base: 75000, mult: 1.6, max: 4 },
+        { id: "mech", name: "Usta Tamirci", desc: "Tüm onarım maliyetlerini %15 azaltır.", base: 90000, mult: 1.6, max: 4 },
+        { id: "social", name: "Sosyal Medya Uzmanı", desc: "Alıcı tekliflerini her seviyede +%4 artırır.", base: 100000, mult: 1.65, max: 4 }
+      ];
+
+      const COLORS = ["#e2e8f0", "#334155", "#2563eb", "#dc2626", "#059669", "#d4af37", "#9333ea"];
+
+      // =====================================================
+      // 2. OYUN DURUMU & localStorage
+      // =====================================================
+      function defaultState() {
+        return {
+          cash: 650000,
+          day: 1,
+          xp: 0,
+          level: 1,
+          loan: 0,
+          trendId: "alman",
+          activeTab: "pazar",
+          storySeen: false,
+          market: [],
+          garage: [],
+          ownedModels: [],
+          history: [],
+          upgrades: { cap: 0, expert: 0, mech: 0, social: 0 },
+          stats: { bought: 0, sold: 0, profit: 0, dragWins: 0 }
+        };
+      }
+
+      let state = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.cash === "number") {
+            state = Object.assign(defaultState(), parsed);
+          }
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // =====================================================
+      // 3. YARDIMCI FONKSİYONLAR
+      // =====================================================
+      const fmt = (n) => "₺" + Math.round(n).toLocaleString("tr-TR");
+      const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const getTrend = () => TRENDS.find((t) => t.id === state.trendId) || TRENDS[0];
+      const getGarageCap = () => 4 + state.upgrades.cap * 2;
+      const getInspectFee = () => state.upgrades.expert >= 4 ? 0 : Math.max(500, Math.round(2500 * (1 - state.upgrades.expert * 0.25)));
+      const getRepairMult = () => Math.pow(0.85, state.upgrades.mech);
+      const getDailyExpense = () => 4000 + state.upgrades.cap * 1000 + state.upgrades.social * 1200 + state.upgrades.mech * 800;
+
+      function calcCarValue(car) {
+        const condAvg = (car.cond.motor + car.cond.kaporta + car.cond.elektrik + car.cond.temizlik) / 400;
+        const modBonus = (car.mods || []).reduce((s, id) => {
+          const p = TUNING_PARTS.find((x) => x.id === id);
+          return s + (p ? p.bonusPct : 0);
+        }, 0);
+        const trendMult = getTrend().mult[car.segment] || 1;
+        const socialMult = 1 + state.upgrades.social * 0.04;
+        return Math.round(car.basePrice * (0.72 + condAvg * 0.36) * (1 + modBonus) * trendMult * socialMult);
+      }
+
+      function carSVG(body, color) {
+        const shape = body === "suv"
+          ? `<path d="M16 48 L28 48 Q30 34 44 34 Q58 34 60 48 L116 48 Q118 34 132 34 Q146 34 148 48 L164 48 L160 30 L132 26 L116 14 L42 14 L24 28 L16 34 Z" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>`
+          : body === "coupe"
+          ? `<path d="M14 48 L28 48 Q30 36 44 36 Q58 36 60 48 L118 48 Q120 36 134 36 Q148 36 150 48 L166 48 L160 35 L126 30 L102 19 L58 20 L38 34 L16 38 Z" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>`
+          : `<path d="M18 48 L28 48 Q30 36 44 36 Q58 36 60 48 L118 48 Q120 36 134 36 Q148 36 150 48 L162 48 L158 36 L130 32 L110 20 L58 20 L40 34 L20 38 Z" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>`;
+        return `<svg viewBox="0 0 180 60" style="width:100%; max-width:210px; height:auto;">
+          <ellipse cx="90" cy="52" rx="68" ry="4" fill="rgba(0,0,0,0.55)"/>
+          ${shape}
+          <circle cx="44" cy="47" r="9.5" fill="#0c0e13" stroke="#9ca3af" stroke-width="2"/>
+          <circle cx="134" cy="47" r="9.5" fill="#0c0e13" stroke="#9ca3af" stroke-width="2"/>
+        </svg>`;
+      }
+
+      function rarityClass(r) {
+        if (r === "Efsanevi") return "badge-efsanevi";
+        if (r === "Nadir") return "badge-nadir";
+        if (r === "Özel") return "badge-ozel";
+        return "badge-standart";
+      }
+
+      function barColor(v) {
+        return v >= 85 ? "#10b981" : v >= 65 ? "#f59e0b" : "#f43f5e";
+      }
+
+      function toast(msg, type = "info") {
+        const wrap = document.getElementById("toast-wrap");
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      function addXP(amount) {
+        state.xp += amount;
+        const need = state.level * 100;
+        if (state.xp >= need) {
+          state.xp -= need;
+          state.level++;
+          toast(`Seviye Atladın! Yeni Seviye: ${state.level}`, "success");
+        }
+      }
+
+      function addHistory(text, delta) {
+        state.history.unshift({ day: state.day, text, delta });
+        if (state.history.length > 25) state.history.pop();
+      }
+
+      function registerOwned(modelKey) {
+        if (modelKey && !state.ownedModels.includes(modelKey)) {
+          state.ownedModels.push(modelKey);
+        }
+      }
+
+      let uid = Date.now();
+      function makeCar(rareOnly = false) {
+        const pool = rareOnly
+          ? CAR_DATABASE.filter((c) => c.rarity === "Nadir" || c.rarity === "Efsanevi")
+          : CAR_DATABASE;
+        const tpl = pick(pool);
+        const age = Math.max(1, 2026 - tpl.year);
+        const cond = {
+          motor: rand(52, 96),
+          kaporta: rand(50, 96),
+          elektrik: rand(55, 98),
+          temizlik: rand(45, 95)
+        };
+        const hiddenDamage = cond.motor < 66 || cond.kaporta < 66 || Math.random() < 0.22;
+        const issues = [];
+        if (cond.motor < 68) issues.push("Motor bakımı / turbo kaçağı");
+        if (cond.kaporta < 68) issues.push("2-3 parça boyalı / çizik");
+        if (cond.elektrik < 68) issues.push("Akü / sensör arızası");
+        if (hiddenDamage && issues.length === 0) issues.push("Gizli tramer kaydı");
+
+        const car = {
+          id: "c_" + (uid++),
+          modelKey: tpl.modelKey,
+          brand: tpl.brand,
+          model: tpl.model,
+          year: tpl.year,
+          hp: tpl.hp,
+          basePrice: tpl.basePrice,
+          className: tpl.className,
+          segment: tpl.segment,
+          body: tpl.body,
+          rarity: tpl.rarity,
+          color: pick(COLORS),
+          km: Math.round(age * rand(8000, 20000)),
+          cond,
+          mods: [],
+          inspected: false,
+          hiddenDamage,
+          issues,
+          vip: false,
+          listed: false,
+          listPrice: 0,
+          paidPrice: 0,
+          invested: 0
+        };
+        car.askPrice = Math.round((calcCarValue(car) * (rand(88, 110) / 100)) / 5000) * 5000;
+        return car;
+      }
+
+      function refreshMarket() {
+        state.market = Array.from({ length: 8 }, () => makeCar(false));
+      }
+
+      // =====================================================
+      // 4. HUD & TAB YÖNETİMİ
+      // =====================================================
+      function updateHUD() {
+        document.getElementById("hud-cash").textContent = fmt(state.cash);
+        document.getElementById("hud-day").textContent = state.day;
+        document.getElementById("hud-level").textContent = `Sv.${state.level} (${state.xp}/${state.level * 100})`;
+        document.getElementById("hud-trend").textContent = getTrend().name;
+        document.getElementById("hud-catalog-summary").textContent = `${CAR_DATABASE.length} Model • ${state.ownedModels.length} Sahiplenildi`;
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "tab-" + state.activeTab);
+        });
+      }
+
+      // =====================================================
+      // 5. PAZAR (ALIM) & PAZARLIK
+      // =====================================================
+      function renderMarket() {
+        const grid = document.getElementById("market-grid");
+        const fee = getInspectFee();
+        if (!state.market.length) {
+          grid.innerHTML = `<div class="empty-state">Bugünkü ilanlar tükendi. "İlanları Yenile" veya "Gün Atla" kullanabilirsin.</div>`;
+          return;
+        }
+        grid.innerHTML = state.market.map((car) => {
+          const val = calcCarValue(car);
+          const inspBox = car.inspected
+            ? (car.issues.length
+                ? `<div class="info-box warn"><strong>Ekspertiz:</strong> ${car.issues.join(" • ")}</div>`
+                : `<div class="info-box good"><strong>Ekspertiz:</strong> Hatasız, temiz!</div>`)
+            : `<div class="info-box">Gizli hasar kontrolü için ekspertiz yaptır.</div>`;
+
+          return `
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h3 class="car-name">${car.brand} ${car.model}</h3>
+                  <div class="car-meta">${car.year} • ${car.className} • ${car.km.toLocaleString("tr-TR")} km</div>
+                </div>
+                <span class="badge ${rarityClass(car.rarity)}">${car.rarity}</span>
+              </div>
+              <div class="svg-wrap">${carSVG(car.body, car.color)}</div>
+              <div class="spec-row">
+                <div><span>Güç</span><strong>${car.hp} HP</strong></div>
+                <div><span>Değer</span><strong>${fmt(val)}</strong></div>
+                <div><span>Motor</span><strong>${car.cond.motor}%</strong></div>
+              </div>
+              <div class="cond-grid">
+                ${[["Motor", car.cond.motor], ["Kaporta", car.cond.kaporta], ["Elektrik", car.cond.elektrik], ["Temizlik", car.cond.temizlik]].map(([l, v]) => `
+                  <div class="cond-item">
+                    <div class="cond-head"><span>${l}</span><span>${v}%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width:${v}%; background:${barColor(v)}"></div></div>
+                  </div>`).join("")}
+              </div>
+              ${inspBox}
+              <div class="price-row">
+                <span style="color:var(--muted);">Satıcı Fiyatı</span>
+                <span class="price-big">${fmt(car.askPrice)}</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" data-m-act="inspect" data-id="${car.id}" ${car.inspected ? "disabled" : ""}>
+                  ${car.inspected ? "Ekspertiz Tamam" : `Ekspertiz (${fee === 0 ? "Ücretsiz" : fmt(fee)})`}
+                </button>
+                <button type="button" class="btn btn-sm btn-gold" data-m-act="neg" data-id="${car.id}">Pazarlık Yap</button>
+                <button type="button" class="btn btn-sm btn-emerald" data-m-act="buy" data-id="${car.id}">Hemen Al</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      function buyCar(car, price, fromAuction = false) {
+        if (state.garage.length >= getGarageCap()) {
+          toast("Garaj dolu! Kapasite artır veya araç sat.", "error");
+          return false;
+        }
+        if (state.cash < price) {
+          toast("Yetersiz nakit bakiye!", "error");
+          return false;
+        }
+        state.cash -= price;
+        car.paidPrice = price;
+        car.invested = 0;
+        car.listed = false;
+        car.vip = false;
+        state.garage.push(car);
+        registerOwned(car.modelKey);
+        if (!fromAuction) {
+          state.market = state.market.filter((c) => c.id !== car.id);
+        }
+        state.stats.bought++;
+        addXP(fromAuction ? 40 : 20);
+        addHistory(`${fromAuction ? "Müzayede" : "Alım"}: ${car.brand} ${car.model}`, -price);
+        toast(`${car.brand} ${car.model} garaja eklendi!`, "success");
+        renderAll();
+        return true;
+      }
+
+      // Pazarlık Modal
+      let negCar = null;
+      let negPatience = 100;
+      const negModal = document.getElementById("neg-modal");
+
+      function openNegotiate(car) {
+        negCar = car;
+        negPatience = 100;
+        document.getElementById("neg-title").textContent = `${car.brand} ${car.model}`;
+        document.getElementById("neg-ask").textContent = fmt(car.askPrice);
+        document.getElementById("neg-est").textContent = fmt(calcCarValue(car));
+        document.getElementById("neg-patience").textContent = "100%";
+        document.getElementById("neg-bar").style.width = "100%";
+        document.getElementById("neg-msg").textContent = "Satıcı: Makul bir teklif ver, el sıkışalım.";
+        document.getElementById("neg-input").value = Math.round((car.askPrice * 0.9) / 5000) * 5000;
+        negModal.classList.add("open");
+      }
+
+      document.getElementById("neg-close").addEventListener("click", () => negModal.classList.remove("open"));
+      document.getElementById("neg-buy-now").addEventListener("click", () => {
+        if (negCar && buyCar(negCar, negCar.askPrice, false)) negModal.classList.remove("open");
+      });
+      document.getElementById("neg-send").addEventListener("click", () => {
+        if (!negCar) return;
+        const offer = parseInt(document.getElementById("neg-input").value, 10) || 0;
+        const minAccept = Math.round(negCar.askPrice * 0.86);
+        if (offer >= minAccept) {
+          buyCar(negCar, offer, false);
+          negModal.classList.remove("open");
+          return;
+        }
+        negPatience = Math.max(0, negPatience - rand(22, 36));
+        document.getElementById("neg-patience").textContent = negPatience + "%";
+        document.getElementById("neg-bar").style.width = negPatience + "%";
+        if (negPatience <= 0) {
+          state.market = state.market.filter((c) => c.id !== negCar.id);
+          negModal.classList.remove("open");
+          toast("Satıcı sinirlendi ve ilanı kaldırdı!", "error");
+          renderAll();
+        } else {
+          const counter = Math.round(((negCar.askPrice * 0.94 + offer) / 2) / 5000) * 5000;
+          negCar.askPrice = Math.min(negCar.askPrice, counter);
+          document.getElementById("neg-ask").textContent = fmt(negCar.askPrice);
+          document.getElementById("neg-msg").textContent = `Satıcı: Çok düşük! En son ${fmt(negCar.askPrice)} olur.`;
+        }
+      });
+
+      // =====================================================
+      // 6. MÜZAYEDE (CANLI)
+      // =====================================================
+      let auction = null;
+      let auctionInterval = null;
+      const NPC_GALLERIES = ["Kurt Oto", "Anadolu Motors", "Bosphorus Prestige", "Gümüş Garaj", "Apex Auto"];
+
+      function startNewAuction() {
+        clearInterval(auctionInterval);
+        const car = makeCar(true);
+        const startBid = Math.round((calcCarValue(car) * 0.68) / 10000) * 10000;
+        auction = {
+          car,
+          bid: startBid,
+          leader: "Açılış Fiyatı",
+          isPlayer: false,
+          timeLeft: 20,
+          active: true,
+          logs: [`Müzayede başladı! Açılış: ${fmt(startBid)}`]
+        };
+        renderAuction();
+        auctionInterval = setInterval(() => {
+          if (!auction || !auction.active) return;
+          auction.timeLeft--;
+          // NPC karşı teklifi
+          if (auction.timeLeft > 2 && Math.random() < 0.36 && auction.bid < calcCarValue(car) * 1.08) {
+            const bump = pick([10000, 25000, 50000]);
+            const npc = pick(NPC_GALLERIES);
+            auction.bid += bump;
+            auction.leader = npc;
+            auction.isPlayer = false;
+            auction.logs.unshift(`${npc}: ${fmt(auction.bid)} teklif etti!`);
+          }
+          if (auction.timeLeft <= 0) {
+            auction.active = false;
+            clearInterval(auctionInterval);
+            if (auction.isPlayer) {
+              const ok = buyCar(auction.car, auction.bid, true);
+              auction.logs.unshift(ok ? "TEBRİKLER! Müzayedeyi kazandın!" : "Yetersiz bakiye veya dolu garaj nedeniyle alamadın.");
+            } else {
+              auction.logs.unshift(`Müzayede bitti! Kazanan: ${auction.leader}`);
+              toast(`Müzayedeyi ${auction.leader} kazandı.`, "warn");
+            }
+          }
+          if (state.activeTab === "muzayede") renderAuction();
+        }, 1000);
+      }
+
+      function placeAuctionBid(add) {
+        if (!auction || !auction.active) return;
+        const nextBid = auction.bid + add;
+        if (state.cash < nextBid) return toast("Teklif için nakit yetersiz!", "error");
+        auction.bid = nextBid;
+        auction.leader = "SEN";
+        auction.isPlayer = true;
+        auction.timeLeft = Math.max(auction.timeLeft, 8);
+        auction.logs.unshift(`SEN: ${fmt(nextBid)} teklif ettin!`);
+        renderAuction();
+      }
+
+      function renderAuction() {
+        const box = document.getElementById("auction-container");
+        if (!auction) {
+          box.innerHTML = `<div class="empty-state">Aktif müzayede yok. "Yeni Müzayede Başlat" butonuna bas.</div>`;
+          return;
+        }
+        const c = auction.car;
+        box.innerHTML = `
+          <div class="auction-box">
+            <div class="card-top" style="flex-wrap:wrap;">
+              <div>
+                <span class="badge ${rarityClass(c.rarity)}">${c.rarity} • ${c.className}</span>
+                <h3 style="margin:6px 0 2px; font-size:21px;">${c.brand} ${c.model}</h3>
+                <p class="car-meta">${c.year} • ${c.hp} HP • ${c.km.toLocaleString("tr-TR")} km • Tahmini Değer: ${fmt(calcCarValue(c))}</p>
+              </div>
+              <div class="auction-timer">${auction.active ? auction.timeLeft + " sn" : "BİTTİ"}</div>
+            </div>
+            <div class="svg-wrap" style="margin:12px 0;">${carSVG(c.body, c.color)}</div>
+            <div class="spec-row" style="margin-bottom:12px;">
+              <div><span>Güncel Teklif</span><strong style="color:var(--gold-light); font-size:15px;">${fmt(auction.bid)}</strong></div>
+              <div><span>Lider</span><strong style="color:${auction.isPlayer ? "var(--emerald)" : "#fda4af"}">${auction.leader}</strong></div>
+              <div><span>Durum</span><strong>${auction.active ? "CANLI" : "TAMAMLANDI"}</strong></div>
+            </div>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button type="button" class="btn btn-emerald" data-bid="10000" ${auction.active ? "" : "disabled"}>+₺10.000</button>
+              <button type="button" class="btn btn-emerald" data-bid="50000" ${auction.active ? "" : "disabled"}>+₺50.000</button>
+              <button type="button" class="btn btn-gold" data-bid="100000" ${auction.active ? "" : "disabled"}>+₺100.000</button>
+            </div>
+            <div class="auction-log">${auction.logs.slice(0, 8).map((l) => `<div>• ${l}</div>`).join("")}</div>
+          </div>`;
+      }
+
+      // =====================================================
+      // 7. GARAJ & MODİFİYE
+      // =====================================================
+      function renderGarage() {
+        document.getElementById("garage-cap-text").textContent = `Kapasite: ${state.garage.length} / ${getGarageCap()} araç • Onar, güçlendir, VIP Koleksiyona ayır veya satışa çıkar.`;
+        const grid = document.getElementById("garage-grid");
+        if (!state.garage.length) {
+          grid.innerHTML = `<div class="empty-state">Garajın boş. Pazar veya Müzayede sekmesinden araç alabilirsin.</div>`;
+          return;
+        }
+        grid.innerHTML = state.garage.map((car) => {
+          const val = calcCarValue(car);
+          const profit = val - (car.paidPrice + car.invested);
+          return `
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h3 class="car-name">${car.brand} ${car.model}</h3>
+                  <div class="car-meta">${car.year} • ${car.hp} HP • Alış: ${fmt(car.paidPrice)} • Masraf: ${fmt(car.invested)}</div>
+                </div>
+                <span class="badge ${car.vip ? "badge-efsanevi" : car.listed ? "badge-owned" : rarityClass(car.rarity)}">
+                  ${car.vip ? "VIP" : car.listed ? "İLÂNDA" : car.rarity}
+                </span>
+              </div>
+              <div class="svg-wrap">${carSVG(car.body, car.color)}</div>
+
+              <div class="cond-grid">
+                ${[["motor", "Motor"], ["kaporta", "Kaporta"], ["elektrik", "Elektrik"], ["temizlik", "Detailing"]].map(([k, lbl]) => {
+                  const v = car.cond[k];
+                  const cost = Math.round((100 - v) * 380 * getRepairMult());
+                  return `
+                    <div class="cond-item">
+                      <div class="cond-head"><span>${lbl}</span><span>${v}%</span></div>
+                      <div class="bar-bg" style="margin-bottom:5px;"><div class="bar-fill" style="width:${v}%; background:${barColor(v)}"></div></div>
+                      <button type="button" class="btn btn-sm" style="width:100%;" data-repair="${k}" data-id="${car.id}" ${v >= 100 ? "disabled" : ""}>
+                        ${v >= 100 ? "Kusursuz" : `Onar (${fmt(cost)})`}
+                      </button>
+                    </div>`;
+                }).join("")}
+              </div>
+
+              <div class="btn-row">
+                ${TUNING_PARTS.map((p) => {
+                  const has = car.mods.includes(p.id);
+                  return `<button type="button" class="btn btn-sm ${has ? "btn-emerald" : ""}" data-mod="${p.id}" data-id="${car.id}" ${has ? "disabled" : ""}>
+                    ${has ? "✔ " : ""}${p.name} ${has ? "" : `(${fmt(p.cost)})`}
+                  </button>`;
+                }).join("")}
+              </div>
+
+              <div class="price-row">
+                <span>Değer: <strong style="color:${profit >= 0 ? "var(--emerald)" : "var(--danger)"}">(${profit >= 0 ? "+" : ""}${fmt(profit)})</strong></span>
+                <span class="price-big">${fmt(val)}</span>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-gold" data-g-act="vip" data-id="${car.id}">
+                  ${car.vip ? "VIP'ten Çıkar" : "VIP Koleksiyona Koy"}
+                </button>
+                <button type="button" class="btn btn-sm" data-g-act="list" data-id="${car.id}">
+                  ${car.listed ? "İlandan Çek" : "Showroom'da İlân Ver"}
+                </button>
+                <button type="button" class="btn btn-sm btn-emerald" data-g-act="sell" data-id="${car.id}">Hemen Sat</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // =====================================================
+      // 8. SHOWROOM & DRAG
+      // =====================================================
+      function renderShowroom() {
+        // Drag aracı seçici
+        const sel = document.getElementById("drag-car-select");
+        if (state.garage.length === 0) {
+          sel.innerHTML = `<option value="">Garajda araç yok</option>`;
+        } else {
+          const prev = sel.value;
+          sel.innerHTML = state.garage.map((c) => `<option value="${c.id}">${c.brand} ${c.model} (${c.hp} HP)</option>`).join("");
+          if (state.garage.some((c) => c.id === prev)) sel.value = prev;
+        }
+
+        // VIP özet
+        const vips = state.garage.filter((c) => c.vip);
+        const dailyVip = vips.reduce((s, c) => s + Math.round(calcCarValue(c) * 0.015), 0);
+        document.getElementById("vip-summary-box").textContent = vips.length
+          ? `${vips.length} VIP araç günlük +${fmt(dailyVip)} pasif gelir ve +${vips.length * 10} XP kazandırıyor.`
+          : "Henüz VIP Koleksiyonunda araç yok.";
+        document.getElementById("vip-list").innerHTML = vips.map((c) => `
+          <div class="info-box" style="display:flex; justify-content:space-between;">
+            <span><strong>${c.brand} ${c.model}</strong> (${c.hp} HP)</span>
+            <span style="color:var(--emerald);">+${fmt(Math.round(calcCarValue(c) * 0.015))}/gün</span>
+          </div>`).join("");
+
+        // İlândaki araçlar
+        const listed = state.garage.filter((c) => c.listed);
+        const grid = document.getElementById("showroom-grid");
+        if (!listed.length) {
+          grid.innerHTML = `<div class="empty-state">Şu an ilânda araç yok. Garaj &amp; Modifiye sekmesinden bir aracı ilâna koyabilirsin.</div>`;
+          return;
+        }
+        grid.innerHTML = listed.map((c) => {
+          const offer = Math.round((c.listPrice * (rand(91, 104) / 100)) / 5000) * 5000;
+          const net = offer - (c.paidPrice + c.invested);
+          return `
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h3 class="car-name">${c.brand} ${c.model}</h3>
+                  <div class="car-meta">İlân Fiyatı: ${fmt(c.listPrice)} • Değer: ${fmt(calcCarValue(c))}</div>
+                </div>
+                <span class="badge badge-owned">İLÂNDA</span>
+              </div>
+              <div class="svg-wrap">${carSVG(c.body, c.color)}</div>
+              <div class="info-box good">
+                <strong>Alıcı Teklifi:</strong> ${fmt(offer)} (Net: ${net >= 0 ? "+" : ""}${fmt(net)})
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-emerald" data-s-act="accept" data-price="${offer}" data-id="${c.id}">Teklifi Kabul Et</button>
+                <button type="button" class="btn btn-sm" data-s-act="unlist" data-id="${c.id}">İlândan Çek</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      function sellCar(car, price) {
+        const profit = price - (car.paidPrice + car.invested);
+        state.cash += price;
+        state.garage = state.garage.filter((c) => c.id !== car.id);
+        state.stats.sold++;
+        state.stats.profit += profit;
+        addXP(profit >= 0 ? 45 : 15);
+        addHistory(`Satış: ${car.brand} ${car.model} (Kar: ${profit >= 0 ? "+" : ""}${fmt(profit)})`, price);
+        toast(`${car.brand} ${car.model} satıldı! Net: ${profit >= 0 ? "+" : ""}${fmt(profit)}`, profit >= 0 ? "success" : "warn");
+        renderAll();
+      }
+
+      let dragRunning = false;
+      function startDragRace() {
+        if (dragRunning) return;
+        const carId = document.getElementById("drag-car-select").value;
+        const car = state.garage.find((c) => c.id === carId);
+        if (!car) return toast("Önce garajda bir aracın olmalı!", "error");
+
+        dragRunning = true;
+        const npcTpl = pick(CAR_DATABASE.filter((x) => x.hp >= car.hp * 0.7 && x.hp <= car.hp * 1.25));
+        const pPower = car.hp * (0.65 + (car.cond.motor / 100) * 0.45);
+        const nPower = (npcTpl ? npcTpl.hp : car.hp) * 0.92;
+
+        document.getElementById("drag-player-label").textContent = `${car.brand} ${car.model} (${car.hp} HP)`;
+        document.getElementById("drag-npc-label").textContent = `${npcTpl.brand} ${npcTpl.model} (${npcTpl.hp} HP)`;
+        document.getElementById("drag-result").textContent = "Yarış sürüyor...";
+
+        let pProg = 0, nProg = 0;
+        const timer = setInterval(() => {
+          pProg = Math.min(100, pProg + (pPower / 180) * (1.2 + Math.random() * 0.9));
+          nProg = Math.min(100, nProg + (nPower / 180) * (1.2 + Math.random() * 0.9));
+          document.getElementById("drag-player-bar").style.width = pProg + "%";
+          document.getElementById("drag-player-bar").textContent = Math.floor(pProg) + "%";
+          document.getElementById("drag-npc-bar").style.width = nProg + "%";
+          document.getElementById("drag-npc-bar").textContent = Math.floor(nProg) + "%";
+
+          if (pProg >= 100 || nProg >= 100) {
+            clearInterval(timer);
+            dragRunning = false;
+            if (pProg >= nProg) {
+              const reward = 25000 + Math.round(car.hp * 85);
+              state.cash += reward;
+              state.stats.dragWins++;
+              addXP(35);
+              addHistory(`Drag Galibiyeti: ${car.brand} ${car.model}`, reward);
+              document.getElementById("drag-result").textContent = `KAZANDIN! Ödül: +${fmt(reward)} ve +35 XP`;
+              toast(`Drag yarışı kazanıldı! +${fmt(reward)}`, "success");
+            } else {
+              document.getElementById("drag-result").textContent = "Kaybettin! Motoru onar veya Stage yazılım ekle.";
+              toast("Drag yarışını rakip kazandı.", "warn");
+            }
+            updateHUD();
+            saveState();
+          }
+        }, 65);
+      }
+
+      // =====================================================
+      // 9. KATALOG (520+ CAR-DEX)
+      // =====================================================
+      const catState = { page: 1, perPage: 24, q: "", brand: "ALL", cls: "ALL", owned: "ALL" };
+
+      function initCatalogBrands() {
+        const sel = document.getElementById("cat-brand");
+        if (sel.options.length > 1) return;
+        ALL_BRANDS.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = b;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderCatalog() {
+        initCatalogBrands();
+        const q = catState.q.toLowerCase();
+        const filtered = CAR_DATABASE.filter((c) => {
+          if (catState.brand !== "ALL" && c.brand !== catState.brand) return false;
+          if (catState.cls !== "ALL" && c.className !== catState.cls) return false;
+          const isOwned = state.ownedModels.includes(c.modelKey);
+          if (catState.owned === "OWNED" && !isOwned) return false;
+          if (q && !`${c.brand} ${c.model} ${c.year} ${c.className}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / catState.perPage));
+        catState.page = Math.min(Math.max(1, catState.page), totalPages);
+        const start = (catState.page - 1) * catState.perPage;
+        const slice = filtered.slice(start, start + catState.perPage);
+
+        document.getElementById("catalog-progress-text").textContent = `${state.ownedModels.length} / ${CAR_DATABASE.length} Model Sahip Olundu`;
+        document.getElementById("cat-page-info").textContent = `Sayfa ${catState.page} / ${totalPages} (${filtered.length} araç)`;
+        document.getElementById("cat-prev").disabled = catState.page <= 1;
+        document.getElementById("cat-next").disabled = catState.page >= totalPages;
+
+        document.getElementById("catalog-grid").innerHTML = slice.map((c) => {
+          const owned = state.ownedModels.includes(c.modelKey);
+          return `
+            <div class="card" style="opacity:${owned ? 1 : 0.88}; border-color:${owned ? "rgba(16,185,129,0.5)" : "var(--border-soft)"}">
+              <div class="card-top">
+                <div>
+                  <div class="car-meta">#${c.num} • ${c.brand} • ${c.year}</div>
+                  <h3 class="car-name" style="font-size:13px;">${c.model}</h3>
+                </div>
+                <span class="badge ${owned ? "badge-owned" : rarityClass(c.rarity)}">${owned ? "SAHİP" : c.rarity}</span>
+              </div>
+              <div class="svg-wrap">${carSVG(c.body, owned ? "#10b981" : "#64748b")}</div>
+              <div class="spec-row">
+                <div><span>Güç</span><strong>${c.hp} HP</strong></div>
+                <div><span>Sınıf</span><strong>${c.className.split(" ")[0]}</strong></div>
+                <div><span>Değer</span><strong>${fmt(c.basePrice)}</strong></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // =====================================================
+      // 10. ŞUBE & BANKA
+      // =====================================================
+      function renderBranch() {
+        const netWorth = state.cash + state.garage.reduce((s, c) => s + calcCarValue(c), 0) - state.loan;
+        document.getElementById("finance-stats").innerHTML = `
+          <div class="card"><span class="car-meta">Net Servet</span><strong class="price-big">${fmt(netWorth)}</strong></div>
+          <div class="card"><span class="car-meta">Toplam Kar</span><strong class="price-big" style="color:var(--emerald)">${fmt(state.stats.profit)}</strong></div>
+          <div class="card"><span class="car-meta">Alım / Satım</span><strong class="price-big">${state.stats.bought} / ${state.stats.sold}</strong></div>
+          <div class="card"><span class="car-meta">Günlük Sabit Gider</span><strong class="price-big" style="color:var(--danger)">${fmt(getDailyExpense())}</strong></div>
+        `;
+        document.getElementById("bank-debt").textContent = fmt(state.loan);
+        document.getElementById("bank-interest").textContent = fmt(Math.round(state.loan * 0.03));
+
+        document.getElementById("upgrades-grid").innerHTML = UPGRADES.map((u) => {
+          const lvl = state.upgrades[u.id] || 0;
+          const cost = Math.round(u.base * Math.pow(u.mult, lvl));
+          const maxed = lvl >= u.max;
+          return `
+            <div class="card">
+              <div class="card-top">
+                <h3 class="car-name">${u.name}</h3>
+                <span class="badge badge-efsanevi">Sv.${lvl}/${u.max}</span>
+              </div>
+              <p class="car-meta">${u.desc}</p>
+              <button type="button" class="btn btn-gold" data-upg="${u.id}" ${maxed ? "disabled" : ""}>
+                ${maxed ? "Maksimum Seviye" : `Yükselt (${fmt(cost)})`}
+              </button>
+            </div>`;
+        }).join("");
+
+        const hist = document.getElementById("history-box");
+        hist.innerHTML = state.history.length
+          ? state.history.map((h) => `
+              <div style="display:flex; justify-content:space-between; font-size:11px; border-bottom:1px solid var(--border-soft); padding:4px 0;">
+                <span>Gün ${h.day}: ${h.text}</span>
+                <strong style="color:${h.delta >= 0 ? "var(--emerald)" : "var(--danger)"}">${h.delta >= 0 ? "+" : ""}${fmt(h.delta)}</strong>
+              </div>`).join("")
+          : `<div class="car-meta">Henüz işlem kaydı yok.</div>`;
+      }
+
+      // =====================================================
+      // 11. GÜN ATLA (DAILY LOOP)
+      // =====================================================
+      function nextDay() {
+        state.day++;
+        const exp = getDailyExpense();
+        const interest = Math.round(state.loan * 0.03);
+        const vipIncome = state.garage.filter((c) => c.vip).reduce((s, c) => s + Math.round(calcCarValue(c) * 0.015), 0);
+        const netDay = vipIncome - (exp + interest);
+        state.cash += netDay;
+        if (vipIncome > 0) addXP(state.garage.filter((c) => c.vip).length * 10);
+
+        state.trendId = pick(TRENDS).id;
+        refreshMarket();
+
+        // Rastgele Olaylar
+        const roll = Math.random();
+        if (roll < 0.2) {
+          state.cash += 45000;
+          addHistory("Olay: Influencer iş birliği", 45000);
+          toast("Influencer iş birliği! Galerin trend oldu: +₺45.000", "success");
+        } else if (roll < 0.35) {
+          const barn = makeCar(true);
+          barn.askPrice = Math.round(calcCarValue(barn) * 0.65);
+          state.market.unshift(barn);
+          toast(`Ahır Buluntusu (Barn Find): ${barn.brand} ${barn.model} ucuza pazara düştü!`, "warn");
+        } else if (roll < 0.48) {
+          state.cash -= 15000;
+          addHistory("Olay: Polis çevirmesi / ceza", -15000);
+          toast("Gece çevirmesinde egzoz cezası: -₺15.000", "error");
+        } else {
+          toast(`Gün ${state.day} başladı! Net günlük bakiye: ${netDay >= 0 ? "+" : ""}${fmt(netDay)}`, "info");
+        }
+        renderAll();
+      }
+
+      // =====================================================
+      // 12. GENEL RENDER & EVENT DİNLEYİCİLERİ
+      // =====================================================
+      function renderAll() {
+        updateHUD();
+        if (state.activeTab === "pazar") renderMarket();
+        if (state.activeTab === "muzayede") renderAuction();
+        if (state.activeTab === "garaj") renderGarage();
+        if (state.activeTab === "showroom") renderShowroom();
+        if (state.activeTab === "katalog") renderCatalog();
+        if (state.activeTab === "sube") renderBranch();
+        saveState();
+      }
+
+      document.getElementById("main-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        renderAll();
+      });
+
+      document.getElementById("btn-next-day").addEventListener("click", nextDay);
+      document.getElementById("btn-refresh-market").addEventListener("click", () => {
+        if (state.cash < 5000) return toast("Yetersiz bakiye!", "error");
+        state.cash -= 5000;
+        refreshMarket();
+        toast("Pazar ilanları yenilendi!", "info");
+        renderAll();
+      });
+      document.getElementById("btn-new-auction").addEventListener("click", startNewAuction);
+      document.getElementById("btn-start-drag").addEventListener("click", startDragRace);
+
+      document.getElementById("market-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-m-act]");
+        if (!btn) return;
+        const car = state.market.find((c) => c.id === btn.dataset.id);
+        if (!car) return;
+        const act = btn.dataset.mAct;
+        if (act === "inspect") {
+          const fee = getInspectFee();
+          if (state.cash < fee) return toast("Ekspertiz için bakiye yetersiz!", "error");
+          state.cash -= fee;
+          car.inspected = true;
+          toast("Ekspertiz tamamlandı!", "info");
+          renderAll();
+        } else if (act === "neg") {
+          openNegotiate(car);
+        } else if (act === "buy") {
+          buyCar(car, car.askPrice, false);
+        }
+      });
+
+      document.getElementById("auction-container").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-bid]");
+        if (!btn) return;
+        placeAuctionBid(parseInt(btn.dataset.bid, 10));
+      });
+
+      document.getElementById("garage-grid").addEventListener("click", (e) => {
+        const rep = e.target.closest("button[data-repair]");
+        if (rep) {
+          const car = state.garage.find((c) => c.id === rep.dataset.id);
+          const k = rep.dataset.repair;
+          if (!car) return;
+          const cost = Math.round((100 - car.cond[k]) * 380 * getRepairMult());
+          if (state.cash < cost) return toast("Onarım için yetersiz bakiye!", "error");
+          state.cash -= cost;
+          car.invested += cost;
+          car.cond[k] = 100;
+          toast("Onarım tamamlandı!", "success");
+          renderAll();
+          return;
+        }
+        const mod = e.target.closest("button[data-mod]");
+        if (mod) {
+          const car = state.garage.find((c) => c.id === mod.dataset.id);
+          const p = TUNING_PARTS.find((x) => x.id === mod.dataset.mod);
+          if (!car || !p || car.mods.includes(p.id)) return;
+          if (state.cash < p.cost) return toast("Modifiye için yetersiz bakiye!", "error");
+          state.cash -= p.cost;
+          car.invested += p.cost;
+          car.mods.push(p.id);
+          car.hp += p.hp;
+          toast(`${p.name} uygulandı! (+${p.hp} HP)`, "success");
+          renderAll();
+          return;
+        }
+        const act = e.target.closest("button[data-g-act]");
+        if (act) {
+          const car = state.garage.find((c) => c.id === act.dataset.id);
+          if (!car) return;
+          if (act.dataset.gAct === "vip") {
+            car.vip = !car.vip;
+            if (car.vip) car.listed = false;
+            toast(car.vip ? "Araç VIP Koleksiyonuna eklendi!" : "Araç VIP'ten çıkarıldı.", "info");
+            renderAll();
+          } else if (act.dataset.gAct === "list") {
+            car.listed = !car.listed;
+            if (car.listed) {
+              car.vip = false;
+              car.listPrice = Math.round((calcCarValue(car) * 1.08) / 5000) * 5000;
+              toast(`Araç ${fmt(car.listPrice)} fiyatıyla ilâna kondu!`, "success");
+            }
+            renderAll();
+          } else if (act.dataset.gAct === "sell") {
+            sellCar(car, calcCarValue(car));
+          }
+        }
+      });
+
+      document.getElementById("showroom-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-s-act]");
+        if (!btn) return;
+        const car = state.garage.find((c) => c.id === btn.dataset.id);
+        if (!car) return;
+        if (btn.dataset.sAct === "accept") {
+          sellCar(car, parseInt(btn.dataset.price, 10));
+        } else {
+          car.listed = false;
+          renderAll();
+        }
+      });
+
+      document.getElementById("cat-search").addEventListener("input", (e) => { catState.q = e.target.value; catState.page = 1; renderCatalog(); });
+      document.getElementById("cat-brand").addEventListener("change", (e) => { catState.brand = e.target.value; catState.page = 1; renderCatalog(); });
+      document.getElementById("cat-class").addEventListener("change", (e) => { catState.cls = e.target.value; catState.page = 1; renderCatalog(); });
+      document.getElementById("cat-owned").addEventListener("change", (e) => { catState.owned = e.target.value; catState.page = 1; renderCatalog(); });
+      document.getElementById("cat-prev").addEventListener("click", () => { if (catState.page > 1) { catState.page--; renderCatalog(); } });
+      document.getElementById("cat-next").addEventListener("click", () => { catState.page++; renderCatalog(); });
+
+      document.getElementById("upgrades-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-upg]");
+        if (!btn) return;
+        const u = UPGRADES.find((x) => x.id === btn.dataset.upg);
+        const lvl = state.upgrades[u.id] || 0;
+        const cost = Math.round(u.base * Math.pow(u.mult, lvl));
+        if (state.cash < cost) return toast("Yükseltme için yetersiz bakiye!", "error");
+        state.cash -= cost;
+        state.upgrades[u.id] = lvl + 1;
+        addXP(30);
+        toast(`${u.name} yükseltildi!`, "success");
+        renderAll();
+      });
+
+      document.querySelectorAll("button[data-loan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const amt = parseInt(btn.dataset.loan, 10);
+          if (state.loan + amt > 2000000) return toast("Maksimum kredi limitine ulaştın!", "error");
+          state.cash += amt;
+          state.loan += amt;
+          addHistory("Banka Kredisi", amt);
+          toast(`${fmt(amt)} kredi hesabına geçti.`, "warn");
+          renderAll();
+        });
+      });
+
+      document.getElementById("btn-repay-loan").addEventListener("click", () => {
+        if (state.loan <= 0) return toast("Aktif borcun yok.", "info");
+        if (state.cash < state.loan) return toast("Tüm borcu kapatmak için nakit yetersiz!", "error");
+        const paid = state.loan;
+        state.cash -= paid;
+        state.loan = 0;
+        addHistory("Kredi Borcu Kapatıldı", -paid);
+        toast("Kredi borcun tamamen kapatıldı!", "success");
+        renderAll();
+      });
+
+      document.getElementById("btn-reset-game").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = defaultState();
+        refreshMarket();
+        startNewAuction();
+        toast("Yeni oyun başlatıldı!", "info");
+        renderAll();
+        openStoryIntro(true);
+      });
+
+      // =====================================================
+      // 13. SİNEMATİK HİKÂYE MODU (INTRO CUTSCENE)
+      // =====================================================
+      const STORY_STEPS = [
+        {
+          text: "Hoş geldin oğlum... Bu soğuk garajda dile kolay, otuz yıl direksiyon salladım, motor indirdim, anahtar sıktım. Her civatada alın terimiz var.",
+          showGift: false,
+          btn: "Devam Et →"
+        },
+        {
+          text: "Artık ellerim yoruldu ama gözüm arkada kalmıyor. Sende o ışık var... Bugün bayrağı sana devrediyorum, bu dükkânı büyütmek senin elinde.",
+          showGift: false,
+          btn: "Devam Et →"
+        },
+        {
+          text: "Sana başlangıç olarak kenara ayırdığım 150.000 ₺ sermayeyi ve gözüm gibi baktığım şu emektar BMW E92 320d Coupe'yi bırakıyorum. Kıymetini bil.",
+          showGift: true,
+          btn: "Devam Et →"
+        },
+        {
+          text: "Pazarlıkta uyanık ol, ekspertizsiz araba alma, adını bu şehirdeki tüm galerilere duyur. Hadi oğlum, anahtar artık sende!",
+          showGift: true,
+          btn: "Anahtarı Al ve İmparatorluğu Başlat"
+        }
+      ];
+
+      let storyIdx = 0;
+      let storyTypeTimer = null;
+      let storyGrantReward = false;
+
+      function initStoryDust() {
+        const dust = document.getElementById("story-dust");
+        if (!dust || dust.children.length > 0) return;
+        for (let i = 0; i < 24; i++) {
+          const p = document.createElement("i");
+          p.style.left = rand(5, 95) + "%";
+          p.style.top = rand(18, 92) + "%";
+          p.style.animationDuration = (4 + Math.random() * 5).toFixed(1) + "s";
+          p.style.animationDelay = (Math.random() * 4).toFixed(1) + "s";
+          dust.appendChild(p);
+        }
+      }
+
+      function typeStoryText(fullText) {
+        clearInterval(storyTypeTimer);
+        const el = document.getElementById("story-text");
+        el.textContent = "";
+        let i = 0;
+        storyTypeTimer = setInterval(() => {
+          el.textContent += fullText.charAt(i++);
+          if (i >= fullText.length) clearInterval(storyTypeTimer);
+        }, 20);
+      }
+
+      function renderStoryStep() {
+        const step = STORY_STEPS[storyIdx];
+        typeStoryText(step.text);
+        document.getElementById("story-gift-card").classList.toggle("visible", step.showGift);
+        document.getElementById("btn-story-next").textContent = step.btn;
+        document.querySelectorAll("#story-dots span").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === storyIdx);
+        });
+      }
+
+      function createFatherCar() {
+        return {
+          id: "c_father_e92_" + Date.now(),
+          modelKey: "BMW_3 Serisi (E92) 320d Coupe_2011",
+          brand: "BMW",
+          model: "3 Serisi (E92) 320d Coupe",
+          year: 2011,
+          hp: 184,
+          basePrice: 680000,
+          className: "Efsane Almanlar",
+          segment: "alman",
+          body: "coupe",
+          rarity: "Özel",
+          color: "#334155",
+          km: 168000,
+          cond: { motor: 82, kaporta: 78, elektrik: 86, temizlik: 88 },
+          mods: [],
+          inspected: true,
+          hiddenDamage: false,
+          issues: [],
+          vip: false,
+          listed: false,
+          listPrice: 0,
+          paidPrice: 0,
+          invested: 0,
+          askPrice: 680000
+        };
+      }
+
+      function openStoryIntro(grantReward) {
+        initStoryDust();
+        storyGrantReward = grantReward;
+        storyIdx = 0;
+        document.getElementById("story-gift-svg").innerHTML = carSVG("coupe", "#334155");
+        document.getElementById("story-shutter").classList.remove("closing");
+        document.getElementById("story-overlay").classList.add("active");
+        renderStoryStep();
+      }
+
+      function finishStoryIntro() {
+        clearInterval(storyTypeTimer);
+        const shutter = document.getElementById("story-shutter");
+        shutter.classList.add("closing");
+
+        setTimeout(() => {
+          if (storyGrantReward && !state.storySeen) {
+            const giftCar = createFatherCar();
+            state.cash = 150000;
+            state.garage.push(giftCar);
+            registerOwned(giftCar.modelKey);
+            state.storySeen = true;
+            addHistory("Baba Yadigârı: BMW E92 320d Coupe + Sermaye", 150000);
+            toast("Baba Yadigârı BMW E92 garajına ve ₺150.000 hesabına eklendi!", "success");
+          } else {
+            state.storySeen = true;
+          }
+          renderAll();
+          document.getElementById("story-overlay").classList.remove("active");
+          shutter.classList.remove("closing");
+        }, 720);
+      }
+
+      document.getElementById("btn-story-next").addEventListener("click", () => {
+        if (storyIdx < STORY_STEPS.length - 1) {
+          storyIdx++;
+          renderStoryStep();
+        } else {
+          finishStoryIntro();
+        }
+      });
+
+      document.getElementById("btn-story-skip").addEventListener("click", finishStoryIntro);
+      document.getElementById("btn-replay-story").addEventListener("click", () => openStoryIntro(false));
+
+      // İLK YÜKLEME
+      if (!state.market.length) refreshMarket();
+      startNewAuction();
+      renderAll();
+      if (!state.storySeen) {
+        openStoryIntro(true);
+      }
+    });
+  </script>
+</body>
+</html>
